@@ -1,7 +1,7 @@
 {
   "keyword": "mcp server for ai video generation",
   "title": "MCP servers for AI video generation: transport, auth, scopes and cost before a run",
-  "lastChecked": "2026-11-23",
+  "lastChecked": "2026-11-30",
   "capabilityChecks": [
     {
       "key": "vendorHostedEndpoint",
@@ -348,11 +348,11 @@
         "firstPartyServer": true
       },
       "live": {
-        "stars": 23,
+        "stars": 24,
         "lastPush": "2026-09-30T20:47:09Z",
         "latestRelease": null,
         "latestReleaseDate": null,
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -384,11 +384,11 @@
         "firstPartyServer": true
       },
       "live": {
-        "stars": 1613,
+        "stars": 1614,
         "lastPush": "2026-11-10T09:49:32Z",
         "latestRelease": null,
         "latestReleaseDate": null,
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     }
   ]
