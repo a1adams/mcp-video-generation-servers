@@ -390,6 +390,42 @@
         "latestReleaseDate": null,
         "checkedAt": "2026-12-28"
       }
+    },
+    {
+      "n": 11,
+      "name": "Scenepond",
+      "tagline": null,
+      "homepage": "https://open.scenepond.ai/en",
+      "docs": "https://open.scenepond.ai/en/integrations/mcp",
+      "pricing": "https://open.scenepond.ai/en/pricing",
+      "claudeConnection": "Streamable HTTP or local stdio, Bearer API key",
+      "restApi": null,
+      "modelSupport": "Seedance, Kling, HappyWan, Veo and Muse Video generation and clip editing; estimate_cost quotes runs first",
+      "freeTier": "no",
+      "repo": "lingozhi/scenepond-mcp",
+      "note": "Documentation and repository review 2026-12-29.",
+      "quickstart": [
+        {
+          "label": "Claude Code command from the official Scenepond MCP integration page:",
+          "lang": "bash",
+          "code": "claude mcp add --transport http scenepond https://mcp.scenepond.ai/mcp --header \"Authorization: Bearer $SCENEPOND_API_KEY\""
+        }
+      ],
+      "capabilities": {
+        "vendorHostedEndpoint": true,
+        "oauthSignIn": false,
+        "readRunWriteScopeSplit": null,
+        "costShownBeforeARun": true,
+        "timelineOrSceneEditing": null,
+        "firstPartyServer": true
+      },
+      "live": {
+        "stars": 0,
+        "lastPush": "2026-12-29T08:27:43Z",
+        "latestRelease": "v0.2.0",
+        "latestReleaseDate": "2026-12-14",
+        "checkedAt": "2026-12-29"
+      }
     }
   ]
 }

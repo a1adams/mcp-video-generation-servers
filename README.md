@@ -12,6 +12,7 @@ A maintained dataset of **mcp server for ai video generation** options: what eac
 8. **[Replicate](https://mcp.replicate.com)**
 9. **[Runway](https://github.com/runwayml/runway-api-mcp-server)**
 10. **[MiniMax](https://github.com/MiniMax-AI/MiniMax-MCP)**
+11. **[Scenepond](https://open.scenepond.ai/en/integrations/mcp)**
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -36,6 +37,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
   - [Replicate](#8-replicate)
   - [Runway](#9-runway)
   - [MiniMax](#10-minimax)
+  - [Scenepond](#11-scenepond)
 - [Decision this list supports](#decision-this-list-supports)
 - [Scope and evidence](#scope-and-evidence)
 - [What each column means](#what-each-column-means)
@@ -64,6 +66,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[Replicate](#8-replicate)** | Hosted SSE endpoint or local npm package, API token | [check](https://replicate.com/pricing) | Any Replicate model, including the text-to-video collection | [pricing](https://replicate.com/pricing) | n/a |
 | **[Runway](#9-runway)** | Self-run: stdio or a self-deployed HTTP server, API key | [check](https://docs.dev.runwayml.com/guides/pricing/) | Runway API models; Seedance for video and Aleph for video editing by default | [pricing](https://docs.dev.runwayml.com/guides/pricing/) | [runwayml/runway-api-mcp-server](https://github.com/runwayml/runway-api-mcp-server), 24 ★, pushed 2026-09-30 |
 | **[MiniMax](#10-minimax)** | Self-run: stdio or SSE, API key | n/a | MiniMax-Hailuo-02 video, plus speech and image | n/a | [MiniMax-AI/MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP), 1,623 ★, pushed 2026-11-10 |
+| **[Scenepond](#11-scenepond)** | Streamable HTTP or local stdio, Bearer API key | No | Seedance, Kling, HappyWan, Veo and Muse Video generation and clip editing; estimate_cost quotes runs first | [pricing](https://open.scenepond.ai/en/pricing) | [lingozhi/scenepond-mcp](https://github.com/lingozhi/scenepond-mcp), 0 ★, v0.2.0 |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -80,6 +83,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 | **[Krea](#3-krea)** | ✅ | ✅ | n/a | n/a | n/a | ✅ | **3/6** |
 | **[Comfy Cloud](#5-comfy-cloud)** | ✅ | ✅ | n/a | n/a | n/a | ✅ | **3/6** |
 | **[Magnific](#7-magnific)** | ✅ | ✅ | n/a | n/a | n/a | ✅ | **3/6** |
+| **[Scenepond](#11-scenepond)** | ✅ | ❌ | n/a | ✅ | n/a | ✅ | **3/6** |
 | **[Replicate](#8-replicate)** | ✅ | n/a | n/a | n/a | n/a | ✅ | **2/6** |
 | **[Runway](#9-runway)** | n/a | ❌ | n/a | n/a | n/a | ✅ | **1/6** |
 | **[MiniMax](#10-minimax)** | n/a | n/a | n/a | n/a | n/a | ✅ | **1/6** |
@@ -263,6 +267,22 @@ Setup reference: follow the official authentication and request guide. This is a
 https://github.com/MiniMax-AI/MiniMax-MCP
 ```
 
+### 11. Scenepond
+
+- **What it is:** Scenepond's official MCP server (published on the MCP Registry as ai.scenepond/mcp), available both as a hosted Streamable HTTP endpoint at https://mcp.scenepond.ai/mcp and locally over stdio via npx -y scenepond-mcp. It exposes progressive model discovery, pre-run USD cost estimation (estimate_cost), and async video and image generation across Seedance, Kling, HappyWan, Veo and Muse Video.
+- **Limits:** Authenticates with a Bearer API key rather than an OAuth browser sign-in, and does not split read, run and write token scopes. Video editing operates on single clips via video-edit endpoints rather than a multi-track timeline document, and there is no free tier.
+- **Note:** Documentation and repository review 2026-12-29.
+- **Links:**
+  - [Homepage](https://open.scenepond.ai/en)
+  - [Docs](https://open.scenepond.ai/en/integrations/mcp)
+  - [Pricing](https://open.scenepond.ai/en/pricing)
+  - [lingozhi/scenepond-mcp](https://github.com/lingozhi/scenepond-mcp)
+
+Claude Code command from the official Scenepond MCP integration page:
+```bash
+claude mcp add --transport http scenepond https://mcp.scenepond.ai/mcp --header "Authorization: Bearer $SCENEPOND_API_KEY"
+```
+
 ## Decision this list supports
 
 You want an agent in Claude, Cursor, Codex or another MCP client to generate or edit video. This list compares the MCP servers that do it on the details that decide setup and risk: where the server runs, how it signs in, whether permissions are split, whether you see a price before you spend, and whether the agent can edit a cut rather than only generate clips.
@@ -396,6 +416,17 @@ The weekly repository job refreshes GitHub metadata. It does not re-check vendor
 - Timeline editing: not published. [README](https://github.com/MiniMax-AI/MiniMax-MCP)
 - Docs: [github.com/MiniMax-AI/MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP)
 - First-party or community: first-party, described as the official MiniMax MCP server. [README](https://github.com/MiniMax-AI/MiniMax-MCP)
+
+**Scenepond**
+
+- Transport: hosted Streamable HTTP at https://mcp.scenepond.ai/mcp, or run locally over stdio with npx -y scenepond-mcp. [MCP Integration Docs](https://open.scenepond.ai/en/integrations/mcp) and [README](https://github.com/lingozhi/scenepond-mcp)
+- Auth: Bearer API key in the Authorization header (remote HTTP) or SCENEPOND_API_KEY environment variable (local stdio); no OAuth sign-in. [MCP Integration Docs](https://open.scenepond.ai/en/integrations/mcp)
+- Scope split: not published. The API key authenticates account requests, with an optional per-task reservation cap header. [MCP Integration Docs](https://open.scenepond.ai/en/integrations/mcp)
+- Video models: list_models and get_model_schema discover video and image endpoints across Seedance, Kling, HappyWan, Veo and Muse Video, and submit_task / get_task run and poll generations. [README](https://github.com/lingozhi/scenepond-mcp)
+- Cost before a run: yes. estimate_cost returns the USD tariff quote for the selected model and parameters before submitting a paid task. [MCP Integration Docs](https://open.scenepond.ai/en/integrations/mcp) and [README](https://github.com/lingozhi/scenepond-mcp)
+- Timeline editing: not published. Supports single-clip video-edit and reference-to-video models rather than multi-track timeline editing. [MCP Integration Docs](https://open.scenepond.ai/en/integrations/mcp)
+- Docs: [open.scenepond.ai/en/integrations/mcp](https://open.scenepond.ai/en/integrations/mcp)
+- First-party or community: first-party, published on the Official MCP Registry as ai.scenepond/mcp. [Repository](https://github.com/lingozhi/scenepond-mcp)
 
 ## Selection notes
 
